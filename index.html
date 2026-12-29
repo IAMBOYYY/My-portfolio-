@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Vishal Saini, builder from Kurukshetra</title>
+<meta name="description" content="18-year-old self-taught developer from Kurukshetra, India. Eleven products shipped, all built from a phone."><meta property="og:title" content="Vishal Saini, builder from Kurukshetra"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23e5a50a'/%3E%3Ctext x='32' y='45' font-size='36' font-family='cursive' text-anchor='middle' fill='%231f1e26'%3EV%3C/text%3E%3C/svg%3E"><meta name="theme-color" content="#000000">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Gochi+Hand&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1f1e26;--c1:#2553b5;--c3:#e5a50a;--glow:#ffe14d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);scroll-snap-type:y proximity}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;color:var(--ink);font:400 .95rem/1.4 Archivo,Arial,sans-serif}
+.snap{height:100vh;scroll-snap-align:start}
+canvas,.floor{position:fixed;pointer-events:none}
+canvas{inset:0;width:100%;height:100%}
+.floor{left:-60%;right:-60%;bottom:0;height:45vh;background:repeating-linear-gradient(90deg,#ffffff26 0 1px,#0000 1px 56px),repeating-linear-gradient(#ffffff26 0 1px,#0000 1px 36px);transform:perspective(320px) rotateX(62deg);transform-origin:bottom;-webkit-mask-image:linear-gradient(#0000,#000);mask-image:linear-gradient(#0000,#000)}
+main{position:fixed;inset:0;display:grid;place-items:center;padding-bottom:60px}
+.book{position:relative;width:min(86vw,430px);height:min(78vh,640px);height:min(78svh,640px);perspective:1800px;transition:translate .5s}
+.book:before{content:"";position:absolute;inset:-14% -24%;z-index:-1;background:radial-gradient(closest-side,var(--glow),#0000);opacity:.4}
+@media(min-width:900px){.book.open{translate:50%}}
+.page{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d}
+.face,.back{position:absolute;inset:0;backface-visibility:hidden;border-radius:4px 16px 16px 4px}
+.face{background:var(--bg,#fbfbf8);color:var(--fg,#0a0a0a);padding:22px 20px;overflow:auto;display:flex;flex-direction:column;gap:10px;border-left:8px solid #0003}
+.back{transform:rotateY(180deg);background:repeating-linear-gradient(45deg,#111 0 18px,#181818 18px 36px);border:1px solid #333}
+h1,h2{font-weight:900;font-stretch:115%;line-height:.98}
+h1{font-size:clamp(2.1rem,10vw,3.3rem)}
+h2{font-size:clamp(1.6rem,7.5vw,2.2rem)}
+.logo{font:1.7rem 'Gochi Hand',cursive;display:flex;justify-content:space-between;align-items:center}
+.logo small{font:400 .85rem Archivo}
+.hero{flex:1;min-height:120px;position:relative;cursor:pointer;background:none;border:0}
+.hero .face-art{position:absolute;inset:0;width:100%;height:100%;animation:float 3s ease-in-out infinite alternate}
+.hero span{position:absolute;right:0;top:8%;background:#fff;border:2px solid var(--ink);border-radius:20px 20px 20px 4px;padding:2px 12px;font:1.2rem 'Gochi Hand';rotate:6deg}
+@keyframes float{to{translate:0 -10px}}
+.act{font:800 .95rem Archivo;background:#0a0a0a;color:#fff;border:2px solid #0a0a0a;border-radius:30px;padding:10px 14px;cursor:pointer;text-decoration:none;text-align:center}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.stats div{border:2px solid #0a0a0a;border-radius:12px;padding:8px 2px;font-size:.75rem}
+.stats b{display:block;font-size:2rem;line-height:1.1}
+.phone{flex:1;min-height:90px;width:130px;margin:auto;border:5px solid #0a0a0a;border-radius:22px;background:#111;padding:14px 10px;overflow:hidden}
+.phone i{display:block;height:6px;border-radius:4px;margin-bottom:9px;background:#4fffb0;width:var(--w);animation:type 2.4s steps(12) infinite alternate}
+@keyframes type{from{width:8%}}
+.row{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;background:#ffffff1f;border:1px solid #fff6;border-radius:12px;padding:clamp(4px,.9vh,9px) 10px;transition:transform .2s}
+.row:hover,.row:active{transform:translateX(6px) scale(1.02)}
+.row svg{width:30px;height:30px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.row span{flex:1;font-size:.78rem;line-height:1.3}
+.row b{display:block;font-size:.95rem}
+.row em{font:800 .75rem Archivo}
+.notes{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:center}
+.notes button{font:1.35rem 'Gochi Hand';padding:clamp(8px,1.8vh,16px) 4px;border:0;background:#ffe14d;box-shadow:3px 5px 0 #0003;rotate:-3deg;cursor:pointer;transition:transform .4s}
+.notes button:nth-child(3n){background:#ffb3d4;rotate:3deg}
+.notes button:nth-child(3n+1){background:#bcdcf5}
+ol{flex:1;list-style:none;display:flex;flex-direction:column;justify-content:space-evenly;border-left:3px dashed #0a0a0a;margin-left:8px}
+li{padding-left:20px;position:relative;font-size:1.05rem}
+li:before{content:"";position:absolute;left:-10px;top:6px;width:17px;height:17px;border-radius:50%;background:#d6432d}
+li b{display:block;font-size:1.5rem}
+#mail{font-weight:800;user-select:all;overflow-wrap:anywhere}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.links :first-child{grid-column:1/-1}
+nav{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom,0px));left:0;right:0;display:flex;justify-content:center;gap:8px;align-items:center}
+nav button{width:42px;height:42px;border-radius:50%;border:1px solid var(--glow);background:#111;color:#fff;font:800 1.2rem Archivo;cursor:pointer}
+#n{color:#fff;font-weight:700;min-width:110px;text-align:center}
+:focus-visible{outline:3px solid #7aa2ff;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg style="position:absolute" width="0" height="0"><filter id="w"><feTurbulence baseFrequency=".03" numOctaves="2"/><feDisplacementMap in="SourceGraphic" scale="6"/></filter></svg>
+<canvas id="sky" aria-hidden="true"></canvas><div class="floor"></div>
+<main><div class="book" id="book">
+<article class="page"><div class="face" style="--bg:#ffe14d">
+<div class="logo">vishal.<small>Builder from Kurukshetra</small></div>
+<button class="hero" id="me" aria-label="Say hello to Vishal’s character"><svg class="face-art" aria-hidden="true" viewBox="0 0 200 190"><g filter="url(#w)" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M35 188q5-60 65-60t65 60z" fill="var(--c1)"/><circle cx="100" cy="82" r="46" fill="#d9a074"/><path d="M52 82q-8-62 46-58 20-22 36 4 26 8 14 54-12-32-30-30-28 18-66 30z" fill="#2a1c16"/><path d="M78 86q6-7 12 0M112 86q6-7 12 0M84 104q17 18 34 0" fill="none"/><rect x="137" y="128" width="30" height="52" rx="6" fill="var(--c3)" transform="rotate(12 152 154)"/></g></svg><span>Hi!</span></button>
+<h1>Hey, I’m Vishal!</h1><p>I make internet things on my phone.</p>
+<button class="act" data-go="2">Flip through my work</button></div><div class="back"></div></article>
+<article class="page"><div class="face"><h2>No laptop.<br>No problem.</h2><p>18, in 12th grade, from Kurukshetra, India. Self-taught, 4 years in.</p>
+<div class="phone" aria-hidden="true"><i style="--w:80%"></i><i style="--w:55%"></i><i style="--w:90%"></i><i style="--w:40%"></i><i style="--w:70%"></i></div>
+<div class="stats"><div><b>11</b>products shipped</div><div><b>4</b>years in</div><div><b>18</b>years old</div></div><p>All built from a phone.</p></div><div class="back"></div></article>
+<article class="page"><div class="face" style="--bg:#1f3cff;--fg:#fff"><h2>Stuff I shipped</h2><a class="row" href="https://huggingface.co/spaces/VISHAL18for4/splatweb" target="_blank" rel="noopener"><svg viewBox="-2 -2 28 28"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span><b>SplatWeb</b>3D viewer</span><em>Open</em></a><a class="row" href="https://vishal18for4-minglehub.hf.space" target="_blank" rel="noopener"><svg viewBox="-2 -2 28 28"><path d="M3 4h12v9H8l-5 4zM15 9h6v11l-5-4h-5v-3"/></svg><span><b>MingleHub</b>Video chat</span><em>Open</em></a><a class="row" href="https://github.com/IAMBOYYY" target="_blank" rel="noopener"><svg viewBox="-2 -2 28 28"><path d="M3 4h18v16H3zM3 9h18M7 13h5M7 16h10"/></svg><span><b>BuildAI</b>AI site builder</span><em>GitHub</em></a><a class="row" href="https://github.com/IAMBOYYY" target="_blank" rel="noopener"><svg viewBox="-2 -2 28 28"><path d="M2 12q10-13 20 0q-10 13-20 0zM12 9a3 3 0 1 0 .1 0"/></svg><span><b>OSINT.EYE</b>Intelligence tool</span><em>GitHub</em></a><a class="row" href="https://github.com/IAMBOYYY" target="_blank" rel="noopener"><svg viewBox="-2 -2 28 28"><path d="M9 6a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v4"/></svg><span><b>Firefox AI Extension</b>Voice assistant</span><em>GitHub</em></a><a class="row" href="https://github.com/IAMBOYYY" target="_blank" rel="noopener"><svg viewBox="-2 -2 28 28"><path d="M3 10v4M7 6v12M11 3v18M15 8v8M19 5v14"/></svg><span><b>WAVECUT</b>Media converter</span><em>GitHub</em></a></div><div class="back"></div></article>
+<article class="page"><div class="face" style="--bg:#ff4fa3"><h2>And more</h2><a class="row" href="https://github.com/IAMBOYYY" target="_blank" rel="noopener"><svg viewBox="-2 -2 28 28"><path d="M5 3h14v18H5zM9 9q0-3 3-3t3 3q0 2-3 3v2M12 17v1"/></svg><span><b>FakeOut</b>Real or AI game</span><em>GitHub</em></a><a class="row" href="https://github.com/IAMBOYYY" target="_blank" rel="noopener"><svg viewBox="-2 -2 28 28"><path d="M3 9h4l6-5v16l-6-5H3zM17 8q4 4 0 8"/></svg><span><b>VOICEFORGE</b>Text to speech</span><em>GitHub</em></a><a class="row" href="https://github.com/IAMBOYYY" target="_blank" rel="noopener"><svg viewBox="-2 -2 28 28"><path d="M3 4h18v16H3zM10 8l6 4-6 4z"/></svg><span><b>AI Video Generator</b>Video app</span><em>GitHub</em></a><a class="row" href="https://github.com/IAMBOYYY" target="_blank" rel="noopener"><svg viewBox="-2 -2 28 28"><path d="M7 8l10 9M17 8L7 17M3 7h8M13 7h8M3 18h8M13 18h8"/></svg><span><b>Drone Simulator</b>Coding classroom</span><em>GitHub</em></a><a class="row" href="https://github.com/IAMBOYYY" target="_blank" rel="noopener"><svg viewBox="-2 -2 28 28"><path d="M7 7h10v10H7zM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg><span><b>Vectra Electronics</b>Shop catalog</span><em>GitHub</em></a><a class="act" style="margin-top:auto" href="https://github.com/IAMBOYYY" target="_blank" rel="noopener">See my GitHub</a></div><div class="back"></div></article>
+<article class="page"><div class="face" style="--bg:#b8f2d8"><h2>My toolbox</h2><div class="notes" id="notes"></div></div><div class="back"></div></article>
+<article class="page"><div class="face"><h2>The road so far</h2><ol><li><b>2022</b>First page</li><li><b>2023</b>WAVECUT</li><li><b>2024</b>Firefox add-on</li><li><b>2025</b>Big four</li><li><b>2026</b>Next: YC</li></ol></div><div class="back"></div></article>
+<article class="page"><div class="face" style="--bg:#ffe14d"><h2>Say hi!</h2><p>Write to me or find me online.</p><p id="mail">vishalvishalsaini541@gmail.com</p>
+<div class="links" style="margin-top:auto"><a class="act" href="mailto:vishalvishalsaini541@gmail.com">Email me</a><button class="act" id="copy">Copy email</button><a class="act" href="https://wa.me/918295685602" target="_blank" rel="noopener">WhatsApp</a><a class="act" href="https://github.com/IAMBOYYY" target="_blank" rel="noopener">GitHub</a><a class="act" href="https://www.linkedin.com/in/vishal-saini-8bb7b0394" target="_blank" rel="noopener">LinkedIn</a><a class="act" href="https://www.instagram.com/_ok.its_me" target="_blank" rel="noopener">Instagram</a><a class="act" href="https://huggingface.co/VISHAL18for4" target="_blank" rel="noopener">HuggingFace</a></div></div><div class="back"></div></article>
+</div></main>
+<nav><button id="prev" aria-label="Previous page">‹</button><span id="n" aria-live="polite"></span><button id="next" aria-label="Next page">›</button></nav>
+<div id="snaps"></div>
+<script>
+const $=id=>document.getElementById(id),pages=[...document.querySelectorAll('.page')],N=pages.length,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const GLOW=['#ffe14d','#9aa4ff','#1f3cff','#ff4fa3','#4fffb0','#9b6bff','#ffb02e'];
+$('snaps').innerHTML='<div class="snap"></div>'.repeat(N);
+const H=()=>$('snaps').firstChild.offsetHeight,at=()=>Math.round(scrollY/H());
+const go=i=>scrollTo({top:Math.max(0,Math.min(N-1,i))*H(),behavior:calm?'auto':'smooth'});
+let cur=-1,wait=0,warp=0,last=scrollY;
+function draw(){wait=0;const s=scrollY/H();
+pages.forEach((pg,i)=>{let p=i===N-1?0:Math.max(0,Math.min(1,s-i));if(calm)p=Math.round(p);pg.style.transform=`rotateY(${-180*p}deg)`;pg.style.zIndex=p>.5?i:2*N-i});
+const n=Math.max(0,Math.min(N-1,at()));$('book').classList.toggle('open',s>.5);
+if(n!==cur){cur=n;$('n').textContent=`Page ${n+1} of ${N}`;pages.forEach((pg,i)=>pg.inert=i!==n);document.documentElement.style.setProperty('--glow',GLOW[n])}}
+addEventListener('scroll',()=>{warp=Math.min(.03,warp+Math.abs(scrollY-last)*.00008);last=scrollY;if(!wait){wait=1;requestAnimationFrame(draw)}},{passive:true});
+$('prev').onclick=()=>go(at()-1);$('next').onclick=()=>go(at()+1);
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go));
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(at()+1);if(e.key==='ArrowLeft')go(at()-1)});
+let x=null;const book=$('book');book.style.touchAction='pan-y';
+book.onpointerdown=e=>x=e.clientX;
+book.onpointerup=e=>{if(x!==null&&Math.abs(e.clientX-x)>40)go(at()+(e.clientX<x?1:-1));x=null};
+$('me').onclick=()=>$('me').animate([{transform:'perspective(600px) rotateY(0)'},{transform:'perspective(600px) rotateY(360deg)'}],{duration:800,easing:'ease-in-out'});
+['JavaScript','Python','React','Three.js','Node.js','WebRTC','Firebase','Docker','Cloudflare','Supabase'].forEach(t=>{const b=document.createElement('button');b.textContent=t;let a=0;b.onclick=()=>b.style.transform=`perspective(400px) rotateX(${a+=360}deg)`;$('notes').append(b)});
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText('vishalvishalsaini541@gmail.com');$('copy').textContent='Copied'}catch(e){$('copy').textContent='Hold the email to copy'}};
+const cv=$('sky'),g=cv.getContext('2d'),stars=Array.from({length:220},()=>[Math.random()*2-1,Math.random()*2-1,Math.random()*.95+.05]);
+let W,Ht;
+function size(){const d=Math.min(devicePixelRatio,1.5);W=innerWidth;Ht=innerHeight;cv.width=W*d;cv.height=Ht*d;g.setTransform(d,0,0,d,0,0);draw();if(calm)sky()}
+function sky(){g.clearRect(0,0,W,Ht);
+stars.forEach((s,i)=>{if(!calm){s[2]-=.0012+warp;if(s[2]<.05){s[2]=1;s[0]=Math.random()*2-1;s[1]=Math.random()*2-1}}
+const k=.35/s[2],r=(1-s[2])*2.2+.4;g.globalAlpha=Math.min(1,1.15-s[2]);g.fillStyle=i%6?'#fff':GLOW[Math.max(0,cur)];g.fillRect(W/2+s[0]*W*k,Ht/2+s[1]*Ht*k,r,r)});
+warp*=.92;if(!calm)requestAnimationFrame(sky)}
+addEventListener('resize',size);size();if(!calm)sky();
+</script>
+</body>
+</html>
